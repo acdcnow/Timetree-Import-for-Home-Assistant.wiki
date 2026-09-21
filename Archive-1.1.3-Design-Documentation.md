@@ -1,4 +1,23 @@
-# Developer & Technical Reference Guide
+> # 🗄️ ARCHIVED DOCUMENTATION
+>
+> **This page describes the Home Assistant 2025.12 era / integration 1.1.3 design.**
+> It is kept verbatim for historical reference and for users still running the
+> `main` branch (v1.1.3) or an older release.
+>
+> It was stored as `Developer-&-Technical-Reference-Guide.asciidoc` until the wiki
+> restructure; the content was always Markdown, so it renders correctly again as a
+> `.md` page. Formatting was left untouched except for this banner and the
+> [list of defects](#known-defects-fixed-in-20x) at the end.
+>
+> 👉 **For the current design see the [Architecture Design Document](Architecture-Design-Document)
+> and the [Software Design Document](Software-Design-Document)**
+> (integration 2.0.x, branch `ha2026_09_dev`, Home Assistant 2026.9+).
+>
+> Back to the [Documentation home](Home).
+
+---
+
+# Developer & Technical Reference Guide (1.1.3 — Archived)
 
 ## 1. Architecture Component Document (ACD)
 
@@ -155,3 +174,29 @@ When creating an event, the internal API expects this specific structure:
 * **Credential Storage:** Email and Password are stored encrypted in Home Assistant's `.storage/core.config_entries`.
 * **Session Management:** The integration generates a unique `uuid` for every login session to distinguish itself as a unique client device.
 * **Debug Logging:** Sensitive payloads (creation data) are only logged when `custom_components.timetree` is explicitly set to `debug` level in the user's configuration.
+
+---
+
+## Known defects fixed in 2.0.x
+
+The design above worked, but the runtime behaviour contained five independent defects that
+made month/week views fail and event creation impossible. They are documented here so the
+archived page is not mistaken for a working specification:
+
+| # | Defect in 1.1.3 | Fixed in 2.0.x by |
+| :--- | :--- | :--- |
+| 1 | Only the **first page** of `GET /calendar/{id}/events/sync` was imported; the `chunk`/`since` cursor was ignored, so large calendars were silently incomplete. | Following the cursor until `chunk == false` in `TimeTreeApi._get_events`. |
+| 2 | `recurrences[0]` was handed to Home Assistant **including the `RRULE:` prefix**, which fails `CalendarEvent` validation (`rrule did not contain FREQ`) and breaks every view spanning such a date (issue #2). | `recurrence.py` strips the prefix, validates `FREQ`, expands occurrences and keeps the bare rule in `rrule`. |
+| 3 | All-day events were **off by one day in both directions**: TimeTree stores an *inclusive* end (a one day event has `start_at == end_at`), Home Assistant expects an *exclusive* end (issue #5). | `TimeTreeEvent.ha_end` (`+1 day`) on read, `build_event_payload` (`-1 day`, UTC midnight) on write. |
+| 4 | `async_create_event` read `start_date_time`/`start_date`, but Home Assistant core normalises the service data into **`dtstart`/`dtend`** — the kwargs were always `None`, so every `calendar.create_event` call raised (issue #3). | `_resolve_times()` accepts `dtstart`/`dtend`, the WebSocket spelling and legacy keys. |
+| 5 | Writes went to the **plural** `/calendar/{id}/events` route with a partial payload (no label, attendees, attachment, alerts, CSRF token, browser TLS) and were rejected with `422` (issue #5). | Singular `/calendar/{id}/event` resource, full browser payload, scraped `X-CSRF-Token`, `curl_cffi` impersonation, plural fallback. |
+
+Additional 1.1.3 limitations carried into the archive: no update/delete support, one calendar
+per config entry, no conflict handling, no export to another calendar, no recurrence
+expansion, no label/attendee exposure (issue #6), `hass.data[DOMAIN]` storage and the
+Home Assistant 2025.12 API surface.
+
+**Migration note:** 2.0.x requires Home Assistant 2026.9 or newer. Existing 1.1.3 config
+entries keep working — the legacy single calendar layout (`calendar_id`/`calendar_name` in
+`entry.data`) is picked up by `TimeTreeOptions.from_entry` and can be extended to multiple
+calendars in the options flow.
