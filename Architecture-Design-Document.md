@@ -1,6 +1,6 @@
 # Architecture Design Document (ADD)
 
-> Applies to **integration 2.0.x** · branch `ha2026_09_dev` · version `2.0.0-beta.1` ·
+> Applies to **integration 2.0.x** · branch `ha2026_09_dev` · version `2.0.0-beta.2` ·
 > Home Assistant **2026.9+**
 >
 > Supersedes [Design Documentation 1.1.3 (Archived)](Archive-1.1.3-Design-Documentation).

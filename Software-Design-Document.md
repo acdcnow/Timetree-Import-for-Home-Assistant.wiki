@@ -1,6 +1,6 @@
 # Software Design Document (SDD)
 
-> Applies to **integration 2.0.x** · branch `ha2026_09_dev` · version `2.0.0-beta.1` ·
+> Applies to **integration 2.0.x** · branch `ha2026_09_dev` · version `2.0.0-beta.2` ·
 > Home Assistant **2026.9+**
 >
 > Companion documents: [Architecture Design Document](Architecture-Design-Document) ·

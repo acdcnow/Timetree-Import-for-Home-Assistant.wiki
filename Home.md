@@ -17,7 +17,7 @@ anything.
 
 | Your situation | Read |
 | :--- | :--- |
-| You run the **pre-release 2.0.0-beta.1** from branch `ha2026_09_dev` (Home Assistant 2026.9+) | **[Current documentation](#-current-line--integration-20x)** |
+| You run the **pre-release 2.0.0-beta.2** from branch `ha2026_09_dev` (Home Assistant 2026.9+) | **[Current documentation](#-current-line--integration-20x)** |
 | You run **v1.1.3** from `main`, or any older release | **[Archived documentation](#-archived-line--integration-113)** |
 | You want to understand *why* something is built the way it is | [Architecture Design Document](Architecture-Design-Document) |
 | You want to understand *how* it works module by module | [Software Design Document](Software-Design-Document) |
@@ -28,7 +28,7 @@ anything.
 
 ## 🟢 Current line — integration 2.0.x
 
-**Branch `ha2026_09_dev`** · version **2.0.0-beta.1** (pre-release) · requires
+**Branch `ha2026_09_dev`** · version **2.0.0-beta.2** (pre-release) · requires
 **Home Assistant 2026.9+**
 
 | Document | Contents |
@@ -108,7 +108,7 @@ defect-by-defect comparison and
 | :--- | :--- |
 | Repository | <https://github.com/acdcnow/Timetree-Import-for-Home-Assistant> |
 | Release branch | [`ha2026_09_dev`](https://github.com/acdcnow/Timetree-Import-for-Home-Assistant/tree/ha2026_09_dev) |
-| Latest pre-release | [2.0.0-beta.1](https://github.com/acdcnow/Timetree-Import-for-Home-Assistant/releases/tag/2.0.0-beta.1) |
+| Latest pre-release | [2.0.0-beta.2](https://github.com/acdcnow/Timetree-Import-for-Home-Assistant/releases/tag/2.0.0-beta.2) |
 | Changelog | [CHANGELOG.md](https://github.com/acdcnow/Timetree-Import-for-Home-Assistant/blob/ha2026_09_dev/CHANGELOG.md) |
 | Issues | <https://github.com/acdcnow/Timetree-Import-for-Home-Assistant/issues> |
 | Pull requests | <https://github.com/acdcnow/Timetree-Import-for-Home-Assistant/pulls> |

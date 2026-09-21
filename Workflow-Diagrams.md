@@ -1,6 +1,6 @@
 # Workflow Diagrams
 
-> Applies to **integration 2.0.x** · branch `ha2026_09_dev` · version `2.0.0-beta.1`
+> Applies to **integration 2.0.x** · branch `ha2026_09_dev` · version `2.0.0-beta.2`
 >
 > This page holds the visual documentation: the repository map produced with
 > [GitDiagram](https://gitdiagram.com) plus the hand-maintained component, sequence and state
