@@ -66,7 +66,7 @@ defect-by-defect comparison and
 
 ---
 
-## 🗄️ Archived line — integration 1.1.3
+## � Archived line — integration 1.1.3
 
 **Branch `main`** · version **1.1.3** · Home Assistant 2025.12 era
 
