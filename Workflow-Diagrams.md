@@ -13,20 +13,27 @@
 ## 1. Repository architecture (GitDiagram)
 
 Generated with **[GitDiagram](https://gitdiagram.com/acdcnow/timetree-import-for-home-assistant)**
-— *15 components · 23 connections*.
+— *15 components · 23 connections*, generation re-verified 2026-09-21.
 
 > **Provenance note.** GitDiagram indexes the repository **default branch**, which is `main`
 > and therefore still **v1.1.3**. The map below is the generated artefact as-is; it shows the
 > 1.1.3 topology (`api.py`, `calendar.py`, `config_flow.py`, `coordinator.py`, `sensor.py`,
-> `__init__.py`, create-only write support).
+> `__init__.py`, create-only write support). You can tell which revision a generated map came
+> from by its links: every node here points at `blob/main/...`.
+>
+> The branch cannot be selected. Verified on 2026-09-21:
+> `…?branch=ha2026_09_dev` is ignored (the default-branch diagram is served unchanged) and the
+> path form `gitdiagram.com/acdcnow/timetree-import-for-home-assistant/ha2026_09_dev` returns
+> **404**. A fresh regeneration on that date still produced this 15-component `main` map, so the
+> artefact is current **for `main`** — it is the branch, not the diagram, that trails.
 >
 > The 2.0.x topology is a superset: it adds the domain modules (`models.py`,
 > `recurrence.py`, `conflicts.py`), the synchronisation modules (`export.py`, `store.py`,
 > `services.py`, `options.py`, `entity.py`, `diagnostics.py`) and the brand/translation
 > assets. That delta is drawn in [section 2](#2-current-architecture-20x) and described in
-> [ADD §8](Architecture-Design-Document#8-deltas-versus-113). Regenerating this map after the
-> release branch is merged into `main` (button *Regenerate* on GitDiagram) will make it match
-> the current line.
+> [ADD §8](Architecture-Design-Document#8-deltas-versus-113). Once the release branch is merged
+> into `main`, regenerate as described in
+> [section 4](#4-regenerating-the-gitidagram-map) to make this map match the current line.
 
 ```mermaid
 flowchart TD
@@ -385,9 +392,12 @@ stateDiagram-v2
 1. Open <https://gitdiagram.com/acdcnow/timetree-import-for-home-assistant>.
 2. Use *Regenerate* to analyse the current default branch (GitDiagram reads the default
    branch, so merge the release branch into `main` first if you want the map to describe the
-   current line).
+   current line). There is no branch or commit selector — the `?branch=` query parameter is
+   ignored and a `/owner/repo/branch` URL is a 404 (verified 2026-09-21).
 3. *Copy Mermaid* and paste the result into [section 1](#1-repository-architecture-gitdiagram)
    (keep the `click` links or drop them, as preferred).
+4. Update the component/connection counters and the provenance note in
+   [section 1](#1-repository-architecture-gitdiagram) with the new generation date.
 
 The authored map in [section 2](#2-current-architecture-20x) has to be updated manually
 whenever a module is added or a connection changes; the
