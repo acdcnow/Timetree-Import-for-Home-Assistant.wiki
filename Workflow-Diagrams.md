@@ -114,7 +114,7 @@ flowchart TD
 subgraph group_domain["Domain model (Home Assistant free)"]
   node_models["Event / Calendar Models<br/>[models.py]"]
   node_recurrence["Recurrence Expansion<br/>[recurrence.py]"]
-  node_conflicts["Change Detection &amp; Decision Table<br/>[conflicts.py]"]
+  node_conflicts["Change Detection and Decision Table<br/>[conflicts.py]"]
   node_const["Constants<br/>[const.py]"]
 end
 
@@ -125,14 +125,14 @@ subgraph group_transport["Transport"]
 end
 
 subgraph group_orchestration["Orchestration"]
-  node_setup["Entry Setup &amp; Runtime Data<br/>[__init__.py]"]
-  node_options["Options &amp; 1.x Migration<br/>[options.py]"]
+  node_setup["Entry Setup and Runtime Data<br/>[__init__.py]"]
+  node_options["Options and 1.x Migration<br/>[options.py]"]
   node_coordinator["Data Coordinator<br/>[coordinator.py]"]
   node_services["Services<br/>[services.py]"]
 end
 
 subgraph group_entities["Entities"]
-  node_entity_base["Entity &amp; Device Bases<br/>[entity.py]"]
+  node_entity_base["Entity and Device Bases<br/>[entity.py]"]
   node_calendar["Calendar Entity<br/>[calendar.py]"]
   node_sensors["Sensors: last updated, conflicts,<br/>last export, export status<br/>[sensor.py]"]
 end
@@ -150,7 +150,7 @@ end
 
 subgraph group_ops["Operational"]
   node_diagnostics["Diagnostics<br/>[diagnostics.py]"]
-  node_i18n["Strings &amp; Translations<br/>[strings.json, translations/]"]
+  node_i18n["Strings and Translations<br/>[strings.json, translations/]"]
   node_brand["Brand Assets<br/>[brand/]"]
 end
 

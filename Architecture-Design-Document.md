@@ -536,7 +536,7 @@ and an `OptionsFlow` that reads `self.config_entry`. The manifest declares
 | ID | Risk | Impact | Mitigation |
 | :--- | :--- | :--- | :--- |
 | R-1 | `curl_cffi`'s impersonation profile ages out; TimeTree tightens its WAF | writes fail with `422` | profile is a single constant, diagnostics show the active transport, README documents the symptom; reads are unaffected |
-| R-2 | The update/delete routes (`PUT|DELETE /calendar/{id}/event/{uuid}`) were inferred from the create route and are not confirmed against a live account | update/delete could fail | plural fallback is attempted automatically, error is surfaced as `HomeAssistantError`; verification item on the release checklist |
+| R-2 | The update/delete routes (`PUT`/`DELETE /calendar/{id}/event/{uuid}`) were inferred from the create route and are not confirmed against a live account | update/delete could fail | plural fallback is attempted automatically, error is surfaced as `HomeAssistantError`; verification item on the release checklist |
 | R-3 | TimeTree changes the payload requirements again | writes fail | payload mirrors the captured web-client payload (`label_id`, `attendees`, `attachment`, `recurrences`, `alerts`); all fields are in one builder |
 | R-4 | Internal API change of the read shape | import breaks | parsing is defensive (missing keys default), labels/comments are optional |
 | R-5 | Marker lost (target rewrites descriptions) | duplicate copies instead of updates | duplicates are reported as `duplicate exported copy`; `ignore_forever` can retire an event |

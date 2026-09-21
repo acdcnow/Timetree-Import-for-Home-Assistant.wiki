@@ -193,7 +193,7 @@ Write request decoration: `X-CSRF-Token`, `Origin`, `Referer`, `Sec-Fetch-Dest: 
 | Recurrence | `rrule_line` (raw line with prefix), `is_recurring`, `recurrences` (all lines) |
 | Metadata | `label_id`, `label_name`, `label_color`, `attendee_ids`, `attendee_names`, `url`, `location_lat/lon`, `comments`, `event_type` (`0` normal / `1` birthday), `category` (`1` normal / `2` memo) |
 | Description | `describe_event(event, include_details=True)` = note + label/attendee lines + URL + comments, joined with a blank line; used identically by the entity and the exporter so fingerprints match |
-| Sync | `fingerprint()` = SHA-256 of `title|note|location|start_at|end_at|all_day|recurrences` |
+| Sync | `fingerprint()` = SHA-256 over title, note, location, start, end, all_day and recurrences |
 
 ### 3.3 `recurrence` — expansion
 
@@ -416,7 +416,7 @@ sequenceDiagram
   INIT->>CO: new TimeTreeCoordinator(...)
   CO->>API: async_config_entry_first_refresh()
   INIT->>HA: hub device (dr.async_get_or_create)
-  INIT->>EX: new ExportManager(...); async_start()
+  INIT->>EX: new ExportManager(...) and async_start()
   INIT->>HA: forward calendar + sensor platforms
   INIT->>HA: register services
 ```
@@ -475,7 +475,7 @@ sequenceDiagram
   participant API as TimeTreeApi
   participant TT as TimeTree API
   SVC->>ENT: async_create_event(**kwargs) with dtstart/dtend (+ rrule)
-  ENT->>M: build payload (all-day: -1 day, UTC midnight; timed: ms + tz name)
+  ENT->>M: build payload (all-day: -1 day, UTC midnight / timed: ms + tz name)
   ENT->>CO: async_create_event(calendar_id, payload)
   CO->>API: async_create_event(calendar, payload)
   API->>API: scrape X-CSRF-Token (GET /calendars/{alias_code}/events/new)
@@ -536,9 +536,9 @@ sequenceDiagram
   SVC->>EX: async_resolve_conflict(conflict_id, action)
   EX->>ST: conflict lookup
   alt action = ignore_forever
-    EX->>ST: mark_ignored(uuid, fingerprint); pop conflict
+    EX->>ST: mark_ignored(uuid, fingerprint), then pop conflict
   else action = skip
-    EX->>ST: re-baseline from conflict states; pop conflict
+    EX->>ST: re-baseline from conflict states, then pop conflict
   else use_timetree / use_export_target / use_newest
     EX->>EX: resolution_to_action(conflict)
     alt target side wins
